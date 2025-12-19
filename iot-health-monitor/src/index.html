@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Sağlık Monitörü</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="monitor-container">
+        <header>
+            <div class="status-bar">
+                <span class="pulse-icon">●</span> CANLI İZLEME - HASTA NO: 1024
+            </div>
+            <div class="clock" id="clock">00:00:00</div>
+        </header>
+
+        <div class="grid-layout">
+            <!-- Nabız Kartı -->
+            <div class="card heart-rate">
+                <div class="card-header">KALP HIZI (BPM)</div>
+                <div class="card-body">
+                    <span class="value" id="heartRate">--</span>
+                    <span class="unit">bpm</span>
+                </div>
+                <div class="graph-container">
+                    <canvas id="heartGraph"></canvas>
+                </div>
+            </div>
+
+            <!-- Ateş Kartı -->
+            <div class="card temp">
+                <div class="card-header">VÜCUT SICAKLIĞI</div>
+                <div class="card-body">
+                    <span class="value" id="temp">--</span>
+                    <span class="unit">°C</span>
+                </div>
+                <div class="status-indicator" id="tempStatus">NORMAL</div>
+            </div>
+
+            <!-- SpO2 Kartı -->
+            <div class="card spo2">
+                <div class="card-header">OKSİJEN (SpO2)</div>
+                <div class="card-body">
+                    <span class="value" id="spo2">--</span>
+                    <span class="unit">%</span>
+                </div>
+                <div class="bar-container">
+                    <div class="bar-fill" id="spo2Bar"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="log-panel">
+            <div class="card-header">SİSTEM LOGLARI</div>
+            <div id="logs" class="logs-content"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
